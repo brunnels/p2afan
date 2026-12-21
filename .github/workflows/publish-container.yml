@@ -1,12 +1,13 @@
-name: Build and publish Docker image
+name: Build and publish container image
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
   push:
-    branches: [master]
+    branches: [main]
   release:
     types: [released]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
